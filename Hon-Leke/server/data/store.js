@@ -2,6 +2,8 @@
 // MongoDB-backed data store
 require('dotenv').config();
 
+const mongoose   = require('mongoose');
+const { slugify } = require('../utils/slug');
 const Post       = require('../models/post');
 const Comment    = require('../models/Comment');
 const Subscriber = require('../models/Subscriber');
@@ -58,15 +60,25 @@ async function seedIfEmpty() {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Slug helper & toPlain
+// Slug helpers & toPlain
 // ─────────────────────────────────────────────────────────────────────────────
-function slugify(text) {
-  return String(text || '')
-    .toLowerCase().trim()
-    .replace(/[^a-z0-9\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .slice(0, 80);
+async function ensureUniqueSlug(base, excludeId) {
+  const root = base || 'post';
+  let candidate = root;
+  let suffix = 1;
+
+  while (true) {
+    const query = {
+      $or: [{ slug: candidate }, { slugHistory: candidate }]
+    };
+    if (excludeId) query._id = { $ne: excludeId };
+
+    const clash = await Post.exists(query);
+    if (!clash) return candidate;
+
+    suffix += 1;
+    candidate = `${root}-${suffix}`;
+  }
 }
 
 function toPlain(doc) {
@@ -103,15 +115,97 @@ async function getPostById(id) {
   }
 }
 
-async function getPostBySlugOrId(slugOrId) {
+async function resolvePostReference(value) {
+  if (!value) return null;
   try {
-    let doc = await Post.findOne({ slug: slugOrId }).lean();
-    if (doc) return toPlain(doc);
-    doc = await Post.findById(slugOrId).lean();
-    return toPlain(doc);
+    let doc = await Post.findOne({ slug: value }).lean();
+    if (doc) return { post: toPlain(doc), matchedBy: 'slug' };
+
+    doc = await Post.findOne({ slugHistory: value }).lean();
+    if (doc) return { post: toPlain(doc), matchedBy: 'slugHistory' };
+
+    if (mongoose.Types.ObjectId.isValid(value)) {
+      doc = await Post.findById(value).lean();
+      if (doc) return { post: toPlain(doc), matchedBy: 'id' };
+    }
+    return null;
   } catch (e) {
     return null;
   }
+}
+
+async function getPostBySlugOrId(slugOrId) {
+  const resolved = await resolvePostReference(slugOrId);
+  return resolved ? resolved.post : null;
+}
+
+async function getPostsPage({
+  category,
+  search,
+  tag,
+  dateFrom,
+  dateTo,
+  sort,
+  page = 1,
+  limit = 9,
+  full = false,
+} = {}) {
+  const query = { status: { $ne: 'draft' } };
+
+  if (category && category !== 'all') {
+    query.category = { $regex: `^${escapeRegex(category)}$`, $options: 'i' };
+  }
+
+  if (search) {
+    const rx = new RegExp(escapeRegex(search), 'i');
+    query.$or = [{ title: rx }, { excerpt: rx }, { content: rx }];
+  }
+
+  if (tag) {
+    query.tags = { $regex: `^${escapeRegex(tag)}$`, $options: 'i' };
+  }
+
+  if (dateFrom || dateTo) {
+    query.createdAt = {};
+    if (dateFrom) query.createdAt.$gte = new Date(dateFrom);
+    if (dateTo) {
+      const to = new Date(dateTo);
+      to.setHours(23, 59, 59, 999);
+      query.createdAt.$lte = to;
+    }
+  }
+
+  const safePage  = Math.max(1, parseInt(page, 10) || 1);
+  const safeLimit = Math.min(100, Math.max(1, parseInt(limit, 10) || 9));
+  const skip      = (safePage - 1) * safeLimit;
+
+  let finder = Post.find(query);
+  if (!full) finder = finder.select('-blocks -content -slugHistory');
+  finder = finder
+    .sort(sort === 'popular' ? { views: -1 } : { order: -1, createdAt: -1 })
+    .skip(skip)
+    .limit(safeLimit);
+
+  const [docs, total] = await Promise.all([
+    finder.lean(),
+    Post.countDocuments(query),
+  ]);
+
+  return {
+    posts: toPlain(docs),
+    total,
+    page: safePage,
+    pages: Math.ceil(total / safeLimit) || 0,
+  };
+}
+
+async function getLatestPostsForHome(limit = 12) {
+  const docs = await Post.find({ status: { $ne: 'draft' } })
+    .sort({ createdAt: -1 })
+    .limit(limit)
+    .select('title slug excerpt image category createdAt')
+    .lean();
+  return toPlain(docs);
 }
 
 async function createPost(data) {
@@ -125,7 +219,9 @@ async function createPost(data) {
     tags = data.tags.split(',').map(t => t.trim()).filter(Boolean);
   }
 
-  const slug = slugify(data.title);
+  const slug = await ensureUniqueSlug(slugify(data.title));
+  delete data.slugHistory;
+  delete data.regenerateSlug;
 
   const doc = await Post.create({
     ...data,
@@ -144,6 +240,11 @@ async function createPost(data) {
 
 async function updatePost(id, data) {
   try {
+    data = Object.assign({}, data);
+    const regenerateSlug = data.regenerateSlug === true || data.regenerateSlug === 'true';
+    delete data.regenerateSlug;
+    delete data.slugHistory;
+
     if (data.featured !== undefined) data.featured = (data.featured === true || data.featured === 'true');
     if (data.hasVideo !== undefined) data.hasVideo = (data.hasVideo === true || data.hasVideo === 'true');
 
@@ -157,8 +258,21 @@ async function updatePost(id, data) {
       }
     }
 
-    if (data.title) {
-      data.slug = slugify(data.title);
+    const existing = await Post.findById(id).lean();
+    if (!existing) return null;
+
+    if (regenerateSlug) {
+      const newSlug = await ensureUniqueSlug(slugify(data.title || existing.title), id);
+      const oldSlug = existing.slug;
+
+      if (oldSlug && oldSlug !== newSlug) {
+        const history = Array.isArray(existing.slugHistory) ? existing.slugHistory.slice() : [];
+        if (!history.includes(oldSlug)) history.push(oldSlug);
+        data.slugHistory = history;
+      }
+      data.slug = newSlug;
+    } else {
+      delete data.slug;
     }
 
     const doc = await Post.findByIdAndUpdate(id, data, { new: true }).lean();
@@ -209,7 +323,7 @@ async function getSliderPosts() {
     id:    p.id,
     image: p.image,
     title: p.title,
-    link:  '/post/' + (p.slug || p.id)
+    link:  '/post/' + p.slug
   }));
 }
 
@@ -308,7 +422,7 @@ async function deleteCategory(name, { force = false } = {}) {
 }
 
 function escapeRegex(str) {
-  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -351,7 +465,25 @@ async function incrementLikes(postId) {
 // ─────────────────────────────────────────────────────────────────────────────
 async function getCommentsByPost(postId) {
   try {
-    const docs = await Comment.find({ postId }).sort({ createdAt: 1 }).lean();
+    // Comments were historically keyed by whichever URL segment was used
+    // (ObjectId or slug). Match every identifier this post has ever had.
+    const ids = new Set([String(postId)]);
+    let post = null;
+
+    if (mongoose.Types.ObjectId.isValid(postId)) {
+      post = await Post.findById(postId).lean();
+    }
+    if (!post) post = await Post.findOne({ slug: postId }).lean();
+    if (!post) post = await Post.findOne({ slugHistory: postId }).lean();
+
+    if (post) {
+      ids.add(post._id.toString());
+      if (post.slug) ids.add(post.slug);
+      (post.slugHistory || []).forEach(s => ids.add(s));
+    }
+
+    const docs = await Comment.find({ postId: { $in: [...ids] } })
+      .sort({ createdAt: 1 }).lean();
     return toPlain(docs);
   } catch (e) {
     return [];
@@ -564,6 +696,9 @@ module.exports = {
   getAllPostsAdmin,
   getPostById,
   getPostBySlugOrId,
+  resolvePostReference,
+  getPostsPage,
+  getLatestPostsForHome,
   createPost,
   updatePost,
   deletePost,

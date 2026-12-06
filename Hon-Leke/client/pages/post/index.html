@@ -26,11 +26,10 @@
   <meta id="tw-image"       name="twitter:image"       content="/Logo.png">
   <meta name="description" id="meta-description" content="Official blog of Rt. Hon. Leke Abejide, Member House of Representatives.">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://lekejosephabejide.com/">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <!-- Highlight.js for code syntax highlighting -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/github-dark.min.css">
@@ -38,6 +37,7 @@
   <link rel="icon" href="/favicon.png">
   <link rel="apple-touch-icon" href="/Logo.png">
   <meta name="theme-color" content="#1a3a5c">
+  <script type="application/ld+json" id="breadcrumb-schema"></script>
   <style>
     /* ── Skeleton loader ── */
     .skeleton { background: linear-gradient(90deg, var(--border) 25%, color-mix(in srgb, var(--border) 60%, transparent) 50%, var(--border) 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; border-radius: 6px; }
@@ -69,8 +69,10 @@
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to content</a>
+
 <!-- Reading Progress Bar -->
-<div id="reading-progress-bar"></div>
+<div id="reading-progress-bar" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
 
 <div class="nav-overlay" id="nav-overlay"></div>
 
@@ -80,13 +82,13 @@
   });
 </script>
 
-<header id="header">
+<header id="header" role="banner">
   <div class="header-inner">
     <a href="/" class="logo">
       <img src="/Logo.png" alt="Hon. Leke Abejide" style="height:28px;width:auto;object-fit:contain;display:block;">
       <span id="site-logo-text">Hon. Leke Abejide</span>
     </a>
-    <nav class="navbar" id="navbar">
+    <nav class="navbar" id="navbar" aria-label="Main navigation">
       <ul id="nav-links">
         <li><a href="/">Blog</a></li>
         <li><a href="/about">About</a></li>
@@ -95,28 +97,29 @@
     </nav>
     <div class="header-actions">
       <div class="header-social">
-        <a href="#" target="_blank" id="hdr-fb"><i class="bi bi-facebook"></i></a>
-        <a href="#" target="_blank" id="hdr-ig"><i class="bi bi-instagram"></i></a>
+        <a href="#" target="_blank" rel="noopener noreferrer" id="hdr-fb" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+        <a href="#" target="_blank" rel="noopener noreferrer" id="hdr-ig" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
       </div>
       <button class="theme-toggle" aria-label="Toggle dark mode">
         <i class="bi bi-moon-fill icon-moon"></i>
         <i class="bi bi-sun-fill icon-sun"></i>
       </button>
       <button class="search-toggle" aria-label="Search"><i class="bi bi-search"></i></button>
-      <button class="mobile-nav-toggle" aria-label="Toggle menu" aria-expanded="false"><i class="bi bi-list"></i></button>
+      <button class="mobile-nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navbar"><i class="bi bi-list"></i></button>
     </div>
   </div>
 </header>
 
 <div class="search-overlay">
-  <form id="search-form">
-    <input type="text" id="search-input" placeholder="Search posts…" autocomplete="off">
+  <form id="search-form" role="search" aria-label="Search posts">
+    <label for="search-input" class="visually-hidden">Search posts</label>
+    <input type="text" id="search-input" placeholder="Search posts…" autocomplete="off" aria-label="Search posts">
     <button type="submit">Search</button>
-    <button type="button" class="search-close"><i class="bi bi-x"></i></button>
+    <button type="button" class="search-close" aria-label="Close search"><i class="bi bi-x"></i></button>
   </form>
 </div>
 
-<main id="main">
+<main id="main" role="main" tabindex="-1">
   <section class="post-single">
     <div class="container">
       <div class="layout-with-sidebar">
@@ -218,10 +221,10 @@
           <div class="sidebar-widget">
             <h4><i class="bi bi-share"></i> Follow Us</h4>
             <div class="social-links">
-              <a href="#" target="_blank" id="sb-fb" class="social-link"><i class="bi bi-facebook"></i></a>
-              <a href="#" target="_blank" id="sb-ig" class="social-link"><i class="bi bi-instagram"></i></a>
-              <a href="#" target="_blank" class="social-link"><i class="bi bi-twitter-x"></i></a>
-              <a href="#" target="_blank" class="social-link"><i class="bi bi-youtube"></i></a>
+              <a href="#" target="_blank" rel="noopener noreferrer" id="sb-fb" class="social-link" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+              <a href="#" target="_blank" rel="noopener noreferrer" id="sb-ig" class="social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+              <a href="#" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="X (Twitter)"><i class="bi bi-twitter-x"></i></a>
+              <a href="#" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
             </div>
           </div>
         </aside>
@@ -231,7 +234,7 @@
   </section>
 </main>
 
-<footer id="site-footer">
+<footer id="site-footer" role="contentinfo">
   <div class="container">
     <div class="footer-inner">
       <div class="footer-brand">
@@ -258,8 +261,8 @@
       <div class="footer-col">
         <h4>Connect</h4>
         <ul>
-          <li><a href="#" target="_blank" id="ft-fb"><i class="bi bi-facebook"></i> Facebook</a></li>
-          <li><a href="#" target="_blank" id="ft-ig"><i class="bi bi-instagram"></i> Instagram</a></li>
+          <li><a href="#" target="_blank" rel="noopener noreferrer" id="ft-fb"><i class="bi bi-facebook"></i> Facebook</a></li>
+          <li><a href="#" target="_blank" rel="noopener noreferrer" id="ft-ig"><i class="bi bi-instagram"></i> Instagram</a></li>
         </ul>
       </div>
     </div>
@@ -269,7 +272,7 @@
   </div>
 </footer>
 
-<a href="#" class="scroll-top"><i class="bi bi-arrow-up"></i></a>
+<a href="#" class="scroll-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></a>
 
 <div id="cookie-banner" role="dialog" aria-label="Cookie consent">
   <p>We use cookies to improve your experience. <a href="/cookie-policy">Learn more</a></p>
@@ -279,17 +282,17 @@
   </div>
 </div>
 
-<!-- marked.js + highlight.js -->
-<script src="https://cdn.jsdelivr.net/npm/marked@9/marked.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/lib/core.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/lib/languages/javascript.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/lib/languages/python.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/lib/languages/css.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/lib/languages/xml.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/lib/languages/bash.min.js"></script>
+<!-- marked.js + highlight.js (deferred; inline logic waits for DOMContentLoaded) -->
+<script src="https://cdn.jsdelivr.net/npm/marked@9/marked.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/lib/core.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/lib/languages/javascript.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/lib/languages/python.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/lib/languages/css.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/lib/languages/xml.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/lib/languages/bash.min.js" defer></script>
 <script src="/js/app.js"></script>
 <script>
-(async function () {
+document.addEventListener('DOMContentLoaded', async function () {
 
   /* ── Configure marked with highlight.js ── */
   marked.setOptions({
@@ -303,7 +306,9 @@
   });
 
   /* ── Helpers ── */
-  const mediaUrl = (p) => !p ? '' : /^(https?:)?\/\/|^data:/.test(p) ? p : '/' + p.replace(/^\/+/, '');
+  const normalizeUrl = (p) => !p ? '' : /^(https?:)?\/\/|^data:/.test(p) ? p : '/' + p.replace(/^\/+/, '');
+  const assetUrl = (p) => normalizeUrl(p);
+  const mediaUrl = (p, opts) => cldUrl(normalizeUrl(p), opts);
   function toYouTubeEmbed(url) {
     if (!url) return '';
     if (url.includes('/embed/')) return url;
@@ -319,16 +324,13 @@
     el.style.display = 'block';
     el.style.marginTop = '14px';
   }
-  function lazyImg(src, cls, alt, onerrorCode) {
-    return `<img data-src="${src}" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" class="${cls} lazy-img skeleton" alt="${alt||''}" loading="lazy" onerror="${onerrorCode||"this.style.display='none'"}">`;
-  }
   function escHtml(str) {
     return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
 
-  /* ── Post ID from URL ── */
-  const postId = window.location.pathname.split('/').pop();
-  if (!postId || postId.length < 10) { window.location.href = '/'; return; }
+  /* ── Post slug from URL ── */
+  const pathParts = window.location.pathname.split('/').filter(Boolean);
+  const postSlug  = decodeURIComponent(pathParts[pathParts.length - 1] || '');
 
   let siteOwnerName = 'Hon. Leke Abejide';
   let currentPost   = null;
@@ -344,9 +346,9 @@
   } catch(e) {}
 
   /* ── OG tag sync ── */
-  async function injectOGTags(postId) {
+  async function injectOGTags(slug) {
     try {
-      const og = await API.get('/api/posts/' + postId + '/og');
+      const og = await API.get('/api/posts/' + encodeURIComponent(slug) + '/og');
       if (!og.success) return;
       document.title = og.title + ' | ' + og.siteName;
       const setMeta = (id, val) => { const el=document.getElementById(id); if(el&&val) el.setAttribute('content',val); };
@@ -387,13 +389,23 @@
     });
   };
 
-  function renderImageBlock(b) {
+  function postImageHtml(image, opts = {}) {
+    const alt = escHtml(opts.alt || (currentPost && currentPost.title) || 'Post image');
+    const src = mediaUrl(image, { w: 800 });
+    const srcset = [480, 800, 1200].map(w => `${mediaUrl(image, { w })} ${w}w`).join(', ');
+    const loading = opts.hero ? 'eager' : 'lazy';
+    const priority = opts.hero ? 'high' : 'auto';
+    return `<img src="${src}" srcset="${srcset}" sizes="(max-width: 800px) 100vw, 800px" class="post-single-img" alt="${alt}" width="1200" height="675" loading="${loading}" fetchpriority="${priority}" decoding="async" onerror="this.parentElement.style.display='none'">`;
+  }
+
+  function renderImageBlock(b, opts = {}) {
     if (!b.image) return '';
+    const alt = b.caption || (currentPost && currentPost.title) || '';
     return (
       '<figure style="margin:28px 0">' +
         '<div class="post-single-img-wrap" style="position:relative">' +
-          '<div class="post-single-img-blur" data-bg-src="' + mediaUrl(b.image) + '"></div>' +
-          lazyImg(mediaUrl(b.image), 'post-single-img', b.caption||'', "this.parentElement.style.display='none'") +
+          '<div class="post-single-img-blur" data-bg-src="' + mediaUrl(b.image, { w: 100 }) + '"></div>' +
+          postImageHtml(b.image, { hero: opts.hero, alt }) +
           '<div class="img-protect-overlay" oncontextmenu="return false"></div>' +
         '</div>' +
         (b.caption ? '<figcaption style="text-align:center;font-size:0.82rem;color:var(--muted);margin-top:8px;font-style:italic">' + escHtml(b.caption) + '</figcaption>' : '') +
@@ -407,7 +419,8 @@
       return '<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:28px 0"><iframe src="' + embedUrl + '" style="position:absolute;top:0;left:0;width:100%;height:100%;border:none" allowfullscreen loading="lazy"></iframe></div>';
     }
     if (b.videoSrc) {
-      return '<div class="post-video-wrap"><video controls style="width:100%;display:block"><source src="' + mediaUrl(b.videoSrc) + '" type="video/mp4">Your browser does not support video.</video></div>';
+      const poster = cldVideoPoster(b.videoSrc);
+      return '<div class="post-video-wrap"><video controls preload="metadata"' + (poster ? ' poster="' + poster + '"' : '') + ' style="width:100%;display:block"><source src="' + assetUrl(b.videoSrc) + '" type="video/mp4">Your browser does not support video.</video></div>';
     }
     return '';
   }
@@ -417,7 +430,7 @@
     const skeleton = document.getElementById('post-skeleton');
     const el       = document.getElementById('post-content');
     try {
-      const data = await API.get('/api/posts/' + postId);
+      const data = await API.get('/api/posts/' + encodeURIComponent(postSlug));
       if (!data.success || !data.post) throw new Error('Not found');
       currentPost = data.post;
       const p     = currentPost;
@@ -450,9 +463,14 @@
 
       let bodyHtml = '';
       if (p.blocks && p.blocks.length) {
+        let imageSeen = false;
         bodyHtml = p.blocks.map(b => {
           if (b.type === 'text')  return '<div class="post-single-content">' + renderTextBlock(b.text||'') + '</div>';
-          if (b.type === 'image') return renderImageBlock(b);
+          if (b.type === 'image') {
+            const hero = !imageSeen;
+            imageSeen = true;
+            return renderImageBlock(b, { hero });
+          }
           if (b.type === 'video') return renderVideoBlock(b);
           return '';
         }).join('');
@@ -464,20 +482,25 @@
           mediaHtml = renderVideoBlock({ videoType:'upload', videoSrc: p.videoSrc });
         } else if (p.images && p.images.length > 1) {
           mediaHtml = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-bottom:28px">' +
-            p.images.map(img =>
+            p.images.map((img, i) =>
               '<div class="post-single-img-wrap" style="margin-bottom:0;position:relative">' +
-              '<div class="post-single-img-blur" data-bg-src="' + mediaUrl(img) + '"></div>' +
-              lazyImg(mediaUrl(img), 'post-single-img', p.title, "this.parentElement.style.display='none'") +
+              '<div class="post-single-img-blur" data-bg-src="' + mediaUrl(img, { w: 100 }) + '"></div>' +
+              postImageHtml(img, { hero: i === 0, alt: p.title }) +
               '<div class="img-protect-overlay" oncontextmenu="return false"></div></div>'
             ).join('') + '</div>';
         } else if (p.image) {
-          mediaHtml = renderImageBlock({ image: p.image });
+          mediaHtml = renderImageBlock({ image: p.image }, { hero: true });
         }
         bodyHtml = mediaHtml + '<div class="post-single-content">' + renderTextBlock(p.content||'') + '</div>';
       }
 
       el.innerHTML =
-        '<div class="post-single-header page-fade">' +
+        '<nav class="breadcrumb" aria-label="Breadcrumb"><ol>' +
+          '<li><a href="/">Home</a></li>' +
+          (p.category ? '<li><a href="/?category=' + encodeURIComponent(p.category.toLowerCase()) + '">' + escHtml(p.category) + '</a></li>' : '') +
+          '<li aria-current="page">' + escHtml(p.title) + '</li>' +
+        '</ol></nav>' +
+        '<article class="post-single-header page-fade">' +
           '<span class="post-cat-badge">' + escHtml(p.category) + '</span>' +
           '<h1>' + escHtml(p.title) + '</h1>' +
           /* Reading time + meta row */
@@ -497,14 +520,27 @@
             '<span class="like-count" id="like-count"></span>' +
           '</div>' +
           /* Share row */
-          '<div class="share-row"><strong>Share:</strong><div class="social-links">' +
-            '<a href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href) + '" target="_blank" class="social-link"><i class="bi bi-facebook"></i></a>' +
-            '<a href="https://twitter.com/intent/tweet?url=' + encodeURIComponent(window.location.href) + '&text=' + encodeURIComponent(p.title) + '" target="_blank" class="social-link"><i class="bi bi-twitter-x"></i></a>' +
-            '<a href="https://wa.me/?text=' + encodeURIComponent(p.title + ' ' + window.location.href) + '" target="_blank" class="social-link" style="color:#25d366"><i class="bi bi-whatsapp"></i></a>' +
-          '</div></div>' +
-        '</div>';
+          '<div class="share-row"><strong>Share:</strong><div class="social-links" aria-label="Share this post">' +
+            '<a href="https://wa.me/?text=' + encodeURIComponent(p.title + ' ' + window.location.href) + '" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Share on WhatsApp"><i class="bi bi-whatsapp"></i></a>' +
+            '<a href="https://twitter.com/intent/tweet?url=' + encodeURIComponent(window.location.href) + '&text=' + encodeURIComponent(p.title) + '" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Share on X"><i class="bi bi-twitter-x"></i></a>' +
+            '<a href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href) + '" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Share on Facebook"><i class="bi bi-facebook"></i></a>' +
+            '<button type="button" class="social-link" id="copy-post-link" aria-label="Copy post link" title="Copy post link"><i class="bi bi-link-45deg"></i></button>' +
+            '<button type="button" class="social-link share-native" id="native-share" aria-label="Share this post" title="Share this post"><i class="bi bi-share"></i></button>' +
+          '</div><span class="share-feedback" id="share-feedback" role="status" aria-live="polite"></span></div>' +
+          '<section class="author-card" aria-label="About the author">' +
+            '<img class="author-avatar" src="/Logo.png" alt="Hon. Leke Abejide" onerror="this.hidden=true">' +
+            '<div class="author-info"><span class="author-eyebrow">About the author</span>' +
+              '<h3>' + escHtml(siteOwnerName) + '</h3>' +
+              '<p>Member, House of Representatives for Yagba Federal Constituency, Kogi State.</p>' +
+              '<a class="author-link" href="/about">Learn more <i class="bi bi-arrow-right" aria-hidden="true"></i></a>' +
+            '</div>' +
+          '</section>' +
+        '</article>';
 
-      injectOGTags(postId);
+      updateBreadcrumbSchema(p);
+      initShareActions(p);
+
+      injectOGTags(p.slug || postSlug);
       skeleton.style.display = 'none';
       el.style.display = 'block';
       LazyLoader.observe(el);
@@ -516,7 +552,7 @@
       initLikes(p.id, p.likes || 0);
 
       /* Increment view count */
-      try { await API.post('/api/posts/' + postId + '/view', {}); } catch(e) {}
+      try { await API.post('/api/posts/' + p.id + '/view', {}); } catch(e) {}
 
       document.getElementById('comments-section').style.display = 'block';
       loadComments();
@@ -526,7 +562,79 @@
       document.getElementById('post-skeleton').style.display = 'none';
       const el = document.getElementById('post-content');
       el.style.display = 'block';
-      el.innerHTML = '<div class="no-posts"><i class="bi bi-exclamation-circle"></i><p>Post not found.</p><a href="/" class="btn btn-primary" style="margin-top:16px">← Back to Blog</a></div>';
+      el.innerHTML = '<div class="no-posts"><i class="bi bi-exclamation-circle"></i><p>Unable to load this post. Please try again.</p><a href="/" class="btn btn-primary" style="margin-top:16px">← Back to Blog</a></div>';
+    }
+
+    function updateBreadcrumbSchema(post) {
+      const categoryUrl = new URL('/', window.location.origin);
+      if (post.category) categoryUrl.searchParams.set('category', post.category.toLowerCase());
+      const postUrl = new URL('/post/' + encodeURIComponent(post.slug || postSlug), window.location.origin);
+      const items = [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: window.location.origin + '/' }
+      ];
+      if (post.category) {
+        items.push({ '@type': 'ListItem', position: 2, name: post.category, item: categoryUrl.href });
+      }
+      items.push({
+        '@type': 'ListItem',
+        position: items.length + 1,
+        name: post.title,
+        item: postUrl.href
+      });
+      const schema = document.getElementById('breadcrumb-schema');
+      if (schema) {
+        schema.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: items
+        });
+      }
+    }
+
+    function initShareActions(post) {
+      const nativeButton = document.getElementById('native-share');
+      const copyButton = document.getElementById('copy-post-link');
+      const feedback = document.getElementById('share-feedback');
+      if (!feedback || !copyButton) return;
+
+      if (nativeButton && typeof navigator.share !== 'function') nativeButton.hidden = true;
+      copyButton.addEventListener('click', async () => {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(window.location.href);
+          } else {
+            const input = document.createElement('textarea');
+            input.value = window.location.href;
+            input.setAttribute('readonly', '');
+            input.style.position = 'fixed';
+            input.style.opacity = '0';
+            document.body.appendChild(input);
+            input.select();
+            const copied = document.execCommand('copy');
+            input.remove();
+            if (!copied) throw new Error('Clipboard copy was not permitted.');
+          }
+          feedback.textContent = 'Link copied to clipboard.';
+        } catch (error) {
+          feedback.textContent = 'Unable to copy the link. Copy the page address from your browser.';
+          console.error('Copy post link failed:', error);
+        }
+      });
+
+      nativeButton?.addEventListener('click', async () => {
+        try {
+          await navigator.share({
+            title: post.title,
+            text: post.excerpt || post.title,
+            url: window.location.href
+          });
+        } catch (error) {
+          if (error.name !== 'AbortError') {
+            feedback.textContent = 'Unable to open the share sheet.';
+            console.error('Native post share failed:', error);
+          }
+        }
+      });
     }
   }
 
@@ -566,21 +674,28 @@
     const section = document.getElementById('related-posts-section');
     const grid    = document.getElementById('related-posts-grid');
     try {
-      const data    = await API.get('/api/posts?category=' + encodeURIComponent(category));
-      const related = (data.posts || []).filter(p => p.id !== currentId).slice(0, 4);
+      const data    = await API.get('/api/posts?category=' + encodeURIComponent(category) + '&limit=4&page=1');
+      let related = (data.posts || []).filter(p => p.id !== currentId).slice(0, 3);
+      if (related.length < 3) {
+        const latest = await API.get('/api/posts?limit=6&page=1');
+        const relatedIds = new Set(related.map(p => p.id));
+        related = related.concat((latest.posts || []).filter(p =>
+          p.id !== currentId && !relatedIds.has(p.id)
+        )).slice(0, 3);
+      }
       if (!related.length) return;
       section.style.display = 'block';
       grid.innerHTML = related.map(p => `
-        <div class="related-post-card" onclick="window.location.href='/post/${p.id}'">
+        <a class="related-post-card" href="/post/${encodeURIComponent(p.slug)}">
           ${p.image
-            ? `<img src="${mediaUrl(p.image)}" class="related-post-thumb" alt="${escHtml(p.title)}" loading="lazy" onerror="this.style.display='none'">`
+            ? `<img src="${mediaUrl(p.image, { w: 600 })}" class="related-post-thumb" alt="${escHtml(p.title)}" loading="lazy" decoding="async" onerror="this.style.display='none'">`
             : `<div class="related-post-thumb-placeholder"><i class="bi bi-newspaper"></i></div>`}
           <div class="related-post-info">
             <span class="related-cat">${escHtml(p.category)}</span>
             <h5>${escHtml(p.title)}</h5>
             <span><i class="bi bi-calendar3"></i> ${escHtml(p.date)}</span>
           </div>
-        </div>`).join('');
+        </a>`).join('');
     } catch(e) {}
   }
 
@@ -589,7 +704,7 @@
     const list  = document.getElementById('comments-list');
     const title = document.getElementById('comments-title');
     try {
-      const data     = await API.get('/api/posts/' + postId + '/comments');
+      const data     = await API.get('/api/posts/' + ((currentPost && currentPost.id) || postSlug) + '/comments');
       const comments = data.comments || [];
       title.textContent = comments.length + ' Comment' + (comments.length !== 1 ? 's' : '');
       if (!comments.length) {
@@ -628,7 +743,7 @@
     btn.disabled = true;
     btn.innerHTML = '<span class="spinner"></span> Posting…';
     try {
-      const res = await API.post('/api/posts/' + postId + '/comments', { name, email, message });
+      const res = await API.post('/api/posts/' + currentPost.id + '/comments', { name, email, message });
       if (res.success) {
         showAlert(alertEl,'success',res.message);
         document.getElementById('comment-name').value = '';
@@ -648,12 +763,12 @@
     const el = document.getElementById('recent-posts');
     try {
       const data  = await API.get('/api/posts');
-      const posts = (data.posts||[]).filter(p => p.id !== postId).slice(0,5);
+      const posts = (data.posts||[]).filter(p => !currentPost || p.id !== currentPost.id).slice(0,5);
       if (!posts.length) { el.innerHTML = '<p style="color:var(--muted);font-size:0.85rem">No other posts.</p>'; return; }
       el.innerHTML = posts.map(p =>
-        '<div class="recent-post-item" onclick="window.location.href=\'/post/' + p.id + '\'" style="cursor:pointer">' +
+        '<div class="recent-post-item" onclick="window.location.href=\'/post/' + p.slug + '\'" style="cursor:pointer">' +
         (p.image
-          ? '<img class="recent-post-thumb lazy-img skeleton" data-src="' + mediaUrl(p.image) + '" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="' + escHtml(p.title) + '" loading="lazy" onerror="this.style.display=\'none\'">'
+          ? '<img class="recent-post-thumb lazy-img skeleton" data-src="' + mediaUrl(p.image, { w: 120 }) + '" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="' + escHtml(p.title) + '" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">'
           : '<div class="recent-post-thumb recent-post-thumb-placeholder"><i class="bi bi-newspaper"></i></div>') +
         '<div class="recent-post-info"><h6>' + escHtml(p.title.substring(0,55)) + (p.title.length>55?'…':'') + '</h6><span>' + escHtml(p.date) + '</span></div>' +
         '</div>'
@@ -699,7 +814,7 @@
   document.getElementById('search-form').addEventListener('submit', function(e) {
     e.preventDefault();
     const q = document.getElementById('search-input').value.trim();
-    if (q) window.location.href = '/?search=' + encodeURIComponent(q);
+    if (q) window.location.href = '/?q=' + encodeURIComponent(q);
   });
 
   /* ── Init ── */
@@ -708,7 +823,7 @@
   loadSidebarCategories();
   loadSidebarTags();
 
-})();
+});
 </script>
 </body>
 </html>

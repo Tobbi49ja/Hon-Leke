@@ -63,6 +63,33 @@ const API = {
 };
 
 /* ================================================================
+   CLOUDINARY URL HELPER
+   Inserts f_auto,q_auto,c_limit,w_<w> into /upload/ URLs.
+   Non-Cloudinary URLs are returned unchanged.
+   ================================================================ */
+function cldUrl(url, opts = {}) {
+  if (!url) return '';
+  const s = String(url);
+  if (!/res\.cloudinary\.com/i.test(s) || !s.includes('/upload/')) return s;
+
+  const { w, h, crop } = opts;
+  const transforms = ['f_auto', 'q_auto'];
+  transforms.push(crop ? `c_${crop}` : 'c_limit');
+  if (w) transforms.push(`w_${w}`);
+  if (h) transforms.push(`h_${h}`);
+
+  return s.replace('/upload/', `/upload/${transforms.join(',')}/`);
+}
+
+// Cloudinary video poster frame (so_0,f_jpg).
+function cldVideoPoster(url) {
+  if (!url) return '';
+  const s = String(url);
+  if (!/res\.cloudinary\.com/i.test(s) || !s.includes('/upload/')) return '';
+  return s.replace('/upload/', '/upload/so_0,f_jpg,q_auto/');
+}
+
+/* ================================================================
    READING TIME CALCULATOR
    Usage: calcReadingTime(text) → "5 min read"
    ================================================================ */
@@ -87,7 +114,9 @@ function initReadingProgress() {
     const scrollTop    = window.scrollY;
     const docHeight    = document.documentElement.scrollHeight - window.innerHeight;
     const progress     = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-    bar.style.width    = Math.min(progress, 100) + '%';
+    const percent      = Math.min(Math.max(progress, 0), 100);
+    bar.style.width    = percent + '%';
+    bar.setAttribute('aria-valuenow', String(Math.round(percent)));
   };
 
   window.addEventListener('scroll', updateProgress, { passive: true });
@@ -338,7 +367,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
     scrollTopBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
     });
   }
 

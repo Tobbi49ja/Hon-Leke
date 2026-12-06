@@ -6,10 +6,18 @@ const path = require("path");
 const fs = require("fs");
 const os = require("os");
 const store = require("../data/store");
+const sitemapCache = require("../sitemap-cache");
 const { requireAdmin } = require("../middleware/auth");
 const { auditMutations, recordAudit } = require("../middleware/audit");
 
 const uploadCache = new Map();
+
+function extractPublicId(url) {
+  if (!url) return "";
+  const match = String(url).match(/\/upload\/(?:v\d+\/)?(.+)$/);
+  if (!match) return "";
+  return match[1].replace(/\.[^.]+$/, "");
+}
 
 // ── Cloudinary setup ───────────────────────────────────────────────────────────
 let uploadToCloud = null;
@@ -46,6 +54,7 @@ uploadToCloud = async (filePath, resourceType = "image") => {
                   folder: "hon-leke-blog",
                   resource_type: "video",
                   chunk_size: 20000000,
+                  quality: "auto",
                 },
                 (err, res) => {
                   if (err || (res && res.error)) {
@@ -68,6 +77,9 @@ uploadToCloud = async (filePath, resourceType = "image") => {
             result = await cloudinary.uploader.upload(filePath, {
               folder: "hon-leke-blog",
               resource_type: "image",
+              quality: "auto",
+              fetch_format: "auto",
+              eager: [{ quality: "auto", fetch_format: "auto" }],
             });
           }
         } catch (e) {
@@ -82,7 +94,10 @@ uploadToCloud = async (filePath, resourceType = "image") => {
             code: "MEDIA_UPLOAD_FAILED",
           });
         }
-        return result.secure_url;
+        return {
+          url: result.secure_url,
+          publicId: result.public_id || extractPublicId(result.secure_url),
+        };
       })();
 
       uploadCache.set(filePath, p);
@@ -159,7 +174,7 @@ function runUpload(req, res) {
 }
 
 // ── Helper Functions ───────────────────────────────────────────────────────────
-async function resolveImages(req, existingImage, existingImages) {
+async function resolveImages(req, existingImage, existingImages, existingCoverPublicId, existingPublicIds) {
   const files = req.files || {};
   const imageFiles = files["images"] || files["image"] || [];
   const coverIdx = parseInt(req.body.coverIndex) || 0;
@@ -167,31 +182,46 @@ async function resolveImages(req, existingImage, existingImages) {
   if (!imageFiles.length) {
     const imagePath = req.body.imagePath;
     if (imagePath !== undefined && imagePath !== "") {
-      return { coverImage: imagePath, allImages: [imagePath] };
+      const pid = extractPublicId(imagePath);
+      return {
+        coverImage: imagePath,
+        allImages: [imagePath],
+        coverPublicId: pid,
+        allPublicIds: pid ? [pid] : [],
+      };
     }
+    const images = existingImages || (existingImage ? [existingImage] : []);
     return {
       coverImage: existingImage || "",
-      allImages: existingImages || (existingImage ? [existingImage] : []),
+      allImages: images,
+      coverPublicId: existingCoverPublicId || extractPublicId(existingImage),
+      allPublicIds: (existingPublicIds && existingPublicIds.length)
+        ? existingPublicIds
+        : images.map((img) => extractPublicId(img)).filter(Boolean),
     };
   }
 
-  const resolvedPaths = await Promise.all(
+  const resolved = await Promise.all(
     imageFiles.map(async (file) => {
       if (uploadToCloud) {
         try {
           return await uploadToCloud(file.path, "image");
         } catch (e) {
           console.error("Cloudinary image upload failed:", e.message);
-          return "image/" + file.filename;
         }
       }
-      return "image/" + file.filename;
+      return { url: "image/" + file.filename, publicId: "" };
     }),
   );
 
-  const safeIdx = Math.min(coverIdx, resolvedPaths.length - 1);
-  const coverImage = resolvedPaths[safeIdx];
-  return { coverImage, allImages: resolvedPaths };
+  const safeIdx = Math.min(coverIdx, resolved.length - 1);
+  const cover = resolved[safeIdx];
+  return {
+    coverImage: cover.url,
+    allImages: resolved.map((r) => r.url),
+    coverPublicId: cover.publicId || extractPublicId(cover.url),
+    allPublicIds: resolved.map((r) => r.publicId || extractPublicId(r.url)),
+  };
 }
 
 async function resolveVideo(req, existingVideoSrc) {
@@ -202,25 +232,25 @@ async function resolveVideo(req, existingVideoSrc) {
   const hasVideo = req.body.hasVideo === "true" || req.body.hasVideo === true;
 
   if (!hasVideo)
-    return { hasVideo: false, videoType: "none", videoSrc: "", videoUrl: "" };
+    return { hasVideo: false, videoType: "none", videoSrc: "", videoUrl: "", videoPublicId: "" };
 
   if (videoType === "youtube" && videoUrl) {
-    return { hasVideo: true, videoType: "youtube", videoSrc: "", videoUrl };
+    return { hasVideo: true, videoType: "youtube", videoSrc: "", videoUrl, videoPublicId: "" };
   }
 
   if (videoFile) {
-    let src;
+    let src = "video/" + videoFile.filename;
+    let publicId = "";
     if (uploadToCloud) {
       try {
-        src = await uploadToCloud(videoFile.path, "video");
+        const uploaded = await uploadToCloud(videoFile.path, "video");
+        src = uploaded.url;
+        publicId = uploaded.publicId || extractPublicId(uploaded.url);
       } catch (e) {
         console.error("Cloudinary video upload failed:", e.message);
-        src = "video/" + videoFile.filename;
       }
-    } else {
-      src = "video/" + videoFile.filename;
     }
-    return { hasVideo: true, videoType: "upload", videoSrc: src, videoUrl: "" };
+    return { hasVideo: true, videoType: "upload", videoSrc: src, videoUrl: "", videoPublicId: publicId };
   }
 
   if (existingVideoSrc) {
@@ -229,10 +259,11 @@ async function resolveVideo(req, existingVideoSrc) {
       videoType: req.body.videoType || "upload",
       videoSrc: existingVideoSrc,
       videoUrl,
+      videoPublicId: extractPublicId(existingVideoSrc),
     };
   }
 
-  return { hasVideo: false, videoType: "none", videoSrc: "", videoUrl: "" };
+  return { hasVideo: false, videoType: "none", videoSrc: "", videoUrl: "", videoPublicId: "" };
 }
 
 async function resolveBlocks(req, rawBlocks) {
@@ -253,13 +284,19 @@ async function resolveBlocks(req, rawBlocks) {
         if (file) {
           if (uploadToCloud) {
             try {
-              block.image = await uploadToCloud(file.path, "image");
+              const uploaded = await uploadToCloud(file.path, "image");
+              block.image = uploaded.url;
+              block.publicId = uploaded.publicId || extractPublicId(uploaded.url);
             } catch (e) {
               block.image = "image/" + file.filename;
+              block.publicId = "";
             }
           } else {
             block.image = "image/" + file.filename;
+            block.publicId = "";
           }
+        } else if (block.image) {
+          block.publicId = block.publicId || extractPublicId(block.image);
         }
         return block;
       }
@@ -270,18 +307,25 @@ async function resolveBlocks(req, rawBlocks) {
         if (file) {
           if (uploadToCloud) {
             try {
-              block.videoSrc = await uploadToCloud(file.path, "video");
+              const uploaded = await uploadToCloud(file.path, "video");
+              block.videoSrc = uploaded.url;
+              block.publicId = uploaded.publicId || extractPublicId(uploaded.url);
             } catch (e) {
               block.videoSrc = "video/" + file.filename;
+              block.publicId = "";
             }
           } else {
             block.videoSrc = "video/" + file.filename;
+            block.publicId = "";
           }
+        } else if (block.videoSrc) {
+          block.publicId = block.publicId || extractPublicId(block.videoSrc);
         }
         return block;
       }
 
       if (block.type === "video" && block.videoType === "youtube") {
+        block.publicId = "";
         return block;
       }
 
@@ -511,7 +555,8 @@ router.post("/posts", requireAdmin, async (req, res) => {
         message: "Title, excerpt and category are required.",
       });
 
-    const { coverImage, allImages } = await resolveImages(req, "", []);
+    const { coverImage, allImages, coverPublicId, allPublicIds } =
+      await resolveImages(req, "", [], "", []);
 
     let rawBlocks = [];
     try {
@@ -526,6 +571,7 @@ router.post("/posts", requireAdmin, async (req, res) => {
           videoType: videoBlock.videoType,
           videoSrc: videoBlock.videoSrc || "",
           videoUrl: videoBlock.videoUrl || "",
+          videoPublicId: videoBlock.publicId || extractPublicId(videoBlock.videoSrc),
         }
       : await resolveVideo(req, "");
 
@@ -537,11 +583,15 @@ router.post("/posts", requireAdmin, async (req, res) => {
       date,
       featured: featured === "true" || featured === true,
       image: coverImage,
+      imagePublicId: coverPublicId,
       images: allImages,
+      imagesPublicIds: allPublicIds,
       blocks: resolvedBlocks,
       tags,
       ...videoData,
     });
+
+    sitemapCache.invalidate();
 
     res.json({
       success: true,
@@ -581,10 +631,12 @@ router.put("/posts/:id", requireAdmin, async (req, res) => {
 
     const { title, excerpt, content, category, date, featured } = req.body;
 
-    const { coverImage, allImages } = await resolveImages(
+    const { coverImage, allImages, coverPublicId, allPublicIds } = await resolveImages(
       req,
       existing.image,
       existing.images,
+      existing.imagePublicId,
+      existing.imagesPublicIds,
     );
 
     let rawBlocks = [];
@@ -600,6 +652,7 @@ router.put("/posts/:id", requireAdmin, async (req, res) => {
           videoType: videoBlock.videoType,
           videoSrc: videoBlock.videoSrc || "",
           videoUrl: videoBlock.videoUrl || "",
+          videoPublicId: videoBlock.publicId || extractPublicId(videoBlock.videoSrc),
         }
       : await resolveVideo(req, existing.videoSrc);
 
@@ -610,12 +663,17 @@ router.put("/posts/:id", requireAdmin, async (req, res) => {
       category,
       date,
       featured: featured === "true" || featured === true,
+      regenerateSlug: req.body.regenerateSlug === "true" || req.body.regenerateSlug === true,
       image: coverImage,
+      imagePublicId: coverPublicId,
       images: allImages,
+      imagesPublicIds: allPublicIds,
       blocks: resolvedBlocks,
       tags,
       ...videoData,
     });
+
+    if (post) sitemapCache.invalidate();
 
     res.json({ success: true, message: "Post updated successfully!", post });
   } catch (err) {
@@ -638,6 +696,7 @@ router.delete("/posts/:id", requireAdmin, async (req, res) => {
       return res
         .status(404)
         .json({ success: false, message: "Post not found." });
+    sitemapCache.invalidate();
     res.json({ success: true, message: "Post deleted." });
   } catch (err) {
     console.error("DELETE /admin/posts/:id error:", err);
@@ -890,6 +949,19 @@ function runAboutUpload(req, res) {
   });
 }
 
+async function uploadAboutImage(file) {
+  if (!uploadToCloud) return { url: "image/" + file.filename, publicId: "" };
+  try {
+    const uploaded = await uploadToCloud(file.path, "image");
+    return {
+      url: uploaded.url,
+      publicId: uploaded.publicId || extractPublicId(uploaded.url),
+    };
+  } catch (e) {
+    return { url: "image/" + file.filename, publicId: "" };
+  }
+}
+
 router.post("/about", requireAdmin, async (req, res) => {
   try {
     await runAboutUpload(req, res);
@@ -897,33 +969,24 @@ router.post("/about", requireAdmin, async (req, res) => {
     const aboutData = JSON.parse(req.body.aboutData || "{}");
 
     if (files["lekeImage"] && files["lekeImage"][0]) {
-      const f = files["lekeImage"][0];
-      aboutData.lekeImage = uploadToCloud
-        ? await uploadToCloud(f.path, "image").catch(
-            () => "image/" + f.filename,
-          )
-        : "image/" + f.filename;
+      const uploaded = await uploadAboutImage(files["lekeImage"][0]);
+      aboutData.lekeImage = uploaded.url;
+      aboutData.lekeImagePublicId = uploaded.publicId;
     }
 
     if (files["spouseImage"] && files["spouseImage"][0]) {
-      const f = files["spouseImage"][0];
-      aboutData.spouseImage = uploadToCloud
-        ? await uploadToCloud(f.path, "image").catch(
-            () => "image/" + f.filename,
-          )
-        : "image/" + f.filename;
+      const uploaded = await uploadAboutImage(files["spouseImage"][0]);
+      aboutData.spouseImage = uploaded.url;
+      aboutData.spouseImagePublicId = uploaded.publicId;
     }
 
     if (aboutData.team) {
       for (let i = 0; i < aboutData.team.length; i++) {
         const key = "teamImage_" + i;
         if (files[key] && files[key][0]) {
-          const f = files[key][0];
-          aboutData.team[i].image = uploadToCloud
-            ? await uploadToCloud(f.path, "image").catch(
-                () => "image/" + f.filename,
-              )
-            : "image/" + f.filename;
+          const uploaded = await uploadAboutImage(files[key][0]);
+          aboutData.team[i].image = uploaded.url;
+          aboutData.team[i].publicId = uploaded.publicId;
         }
       }
     }

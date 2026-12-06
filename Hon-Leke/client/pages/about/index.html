@@ -15,7 +15,6 @@
   <title>About — Hon. Leke Abejide</title>
   <meta name="description" content="Learn about Rt. Hon. Elder Leke Joseph Abejide, Member House of Representatives, Yagba Federal Constituency, Kogi State.">
   <meta name="robots" content="index, follow">
-  <meta name="keywords" content="Leke Abejide, Leke Joseph Abejide, Yagba Federal Constituency, Kogi State, House of Representatives, Nigeria legislature, Nigerian politician">
   <link rel="canonical" href="https://lekejosephabejide.com/about">
   <!-- Open Graph -->
   <meta property="og:type" content="profile">
@@ -29,23 +28,9 @@
   <meta name="twitter:title" content="About — Hon. Leke Abejide">
   <meta name="twitter:description" content="Learn about Rt. Hon. Elder Leke Joseph Abejide, Member House of Representatives, Yagba Federal Constituency, Kogi State.">
   <meta name="twitter:image" content="https://lekejosephabejide.com/Logo.png">
-  <!-- Schema.org -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    "mainEntity": {
-      "@type": "Person",
-      "name": "Leke Joseph Abejide",
-      "jobTitle": "Member, House of Representatives",
-      "description": "Rt. Hon. Elder Leke Joseph Abejide, Member House of Representatives, Yagba Federal Constituency, Kogi State, Nigeria.",
-      "url": "https://lekejosephabejide.com/about"
-    }
-  }
-  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="icon" href="/favicon.png">
@@ -54,34 +39,35 @@
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="nav-overlay" id="nav-overlay"></div>
 
-<header id="header">
+<header id="header" role="banner">
   <div class="header-inner">
     <a href="/" class="logo">
       <img src="/Logo.png" alt="Hon. Leke Abejide"
            style="height:28px;width:auto;object-fit:contain;display:block;">
       <span id="site-logo-text">Hon. Leke Abejide</span>
     </a>
-    <nav class="navbar" id="navbar">
+    <nav class="navbar" id="navbar" aria-label="Main navigation">
       <ul id="nav-links">
         <li><a href="/">Blog</a></li>
-        <li><a href="/about" class="active">About</a></li>
+        <li><a href="/about" class="active" aria-current="page">About</a></li>
         <li><a href="/contact">Contact</a></li>
       </ul>
     </nav>
     <div class="header-actions">
       <div class="header-social">
-        <a href="https://www.facebook.com/profile.php?id=100051326707777" target="_blank"><i class="bi bi-facebook"></i></a>
-        <a href="https://www.instagram.com/hon.lekeabejide" target="_blank"><i class="bi bi-instagram"></i></a>
-        <a href="#" target="_blank"><i class="bi bi-twitter-x"></i></a>
+        <a href="https://www.facebook.com/profile.php?id=100051326707777" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+        <a href="https://www.instagram.com/hon.lekeabejide" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        <a href="#" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><i class="bi bi-twitter-x"></i></a>
       </div>
-      <button class="mobile-nav-toggle" aria-label="Toggle menu"><i class="bi bi-list"></i></button>
+      <button class="mobile-nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navbar"><i class="bi bi-list"></i></button>
     </div>
   </div>
 </header>
 
-<main id="main">
+<main id="main" role="main" tabindex="-1">
 
   <!-- About Hero -->
   <section class="about-hero">
@@ -95,12 +81,12 @@
   <section class="profile-section">
     <div class="container">
       <div class="profile-grid page-fade">
-        <div>
+        <div class="profile-media">
           <img id="leke-img"
-               src="/image/leke abejide.jpg"
+               src="/image/leke-abejide.jpg"
                alt="Rt. Hon. Leke Abejide"
                class="profile-img"
-               onerror="this.style.background='var(--border)';this.style.minHeight='380px'">
+               onerror="this.closest('.profile-media').classList.add('is-hidden');this.closest('.profile-grid').classList.add('profile-grid--single')">
         </div>
         <div class="profile-content">
           <h2 id="leke-name">Rt. Hon. Elder Leke Joseph Abejide</h2>
@@ -169,12 +155,12 @@
           <p id="spouse-bio2">Her six years of dedication to the empowerment of widows in Yagba Federal Constituency have undoubtedly transformed the lives of countless women. She has championed access to quality education, provided health facilities, and built boreholes across Yagbaland.</p>
           <p id="spouse-bio3">Chief Mrs. Abejide continues to provide financial support to the less privileged and to students who need assistance with their education, embodying the spirit of selfless service.</p>
         </div>
-        <div>
+        <div class="profile-media">
           <img id="spouse-img"
-               src="/image/her ex.jpg"
+               src="/image/her-ex.jpg"
                alt="Chief Mrs. Esther Modupe Abejide"
                class="profile-img"
-               onerror="this.style.background='var(--border)';this.style.minHeight='350px'">
+               onerror="this.closest('.profile-media').classList.add('is-hidden');this.closest('.profile-grid').classList.add('profile-grid--single')">
         </div>
       </div>
     </div>
@@ -191,28 +177,28 @@
       <div class="team-grid page-fade" id="team-grid">
         <div class="team-card">
           <div class="team-img-wrap">
-            <img src="/image/image3.jpg" alt="Team Member" class="team-img">
+            <img src="/image/image3.jpg" alt="Team member portrait" class="team-img" onerror="this.closest('.team-img-wrap').classList.add('is-hidden')">
           </div>
           <h5>Team Member</h5>
           <span>Media Aids</span>
         </div>
         <div class="team-card">
           <div class="team-img-wrap">
-            <img src="/image/image1.jpg" alt="Team Member" class="team-img">
+            <img src="/image/image1.jpg" alt="Team member portrait" class="team-img" onerror="this.closest('.team-img-wrap').classList.add('is-hidden')">
           </div>
           <h5>Team Member</h5>
           <span>Media Aids</span>
         </div>
         <div class="team-card">
           <div class="team-img-wrap">
-            <img src="/image/image5.jpg" alt="Team Member" class="team-img">
+            <img src="/image/image5.jpg" alt="Team member portrait" class="team-img" onerror="this.closest('.team-img-wrap').classList.add('is-hidden')">
           </div>
           <h5>Team Member</h5>
           <span>Media Aids</span>
         </div>
         <div class="team-card">
           <div class="team-img-wrap">
-            <img src="/image/image6.jpg" alt="Team Member" class="team-img">
+            <img src="/image/image6.jpg" alt="Team member portrait" class="team-img" onerror="this.closest('.team-img-wrap').classList.add('is-hidden')">
           </div>
           <h5>Team Member</h5>
           <span>Media Aids</span>
@@ -224,7 +210,7 @@
 </main>
 
 <!-- Footer -->
-<footer id="site-footer">
+<footer id="site-footer" role="contentinfo">
   <div class="container">
     <div class="footer-inner">
       <div class="footer-brand">
@@ -242,9 +228,9 @@
       <div class="footer-col">
         <h4>Connect</h4>
         <ul>
-          <li><a href="https://www.facebook.com/profile.php?id=100051326707777" target="_blank"><i class="bi bi-facebook"></i> Facebook</a></li>
-          <li><a href="https://www.instagram.com/hon.lekeabejide" target="_blank"><i class="bi bi-instagram"></i> Instagram</a></li>
-          <li><a href="#" target="_blank"><i class="bi bi-twitter-x"></i> Twitter / X</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=100051326707777" target="_blank" rel="noopener noreferrer"><i class="bi bi-facebook"></i> Facebook</a></li>
+          <li><a href="https://www.instagram.com/hon.lekeabejide" target="_blank" rel="noopener noreferrer"><i class="bi bi-instagram"></i> Instagram</a></li>
+          <li><a href="#" target="_blank" rel="noopener noreferrer"><i class="bi bi-twitter-x"></i> Twitter / X</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -268,13 +254,14 @@
   </div>
 </footer>
 
-<a href="#" class="scroll-top"><i class="bi bi-arrow-up"></i></a>
+<a href="#" class="scroll-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></a>
 
 <script src="/js/app.js"></script>
 <script>
 (async function () {
 
-  const mediaUrl = (p) => !p ? '' : /^(https?:)?\/\/|^data:/.test(p) ? p : '/' + p.replace(/^\/+/, '');
+  const normalizeUrl = (p) => !p ? '' : /^(https?:)?\/\/|^data:/.test(p) ? p : '/' + p.replace(/^\/+/, '');
+  const mediaUrl = (p, opts) => cldUrl(normalizeUrl(p), opts);
 
   // ── Newsletter ───────────────────────────────────────────────
   const newsletterForm = document.getElementById('newsletter-form');
@@ -307,7 +294,7 @@
     if (a.heroSubtitle) document.getElementById('about-hero-sub').textContent   = a.heroSubtitle;
 
     // Leke profile
-    if (a.lekeImage) document.getElementById('leke-img').src               = mediaUrl(a.lekeImage);
+    if (a.lekeImage) document.getElementById('leke-img').src               = mediaUrl(a.lekeImage, { w: 800 });
     if (a.lekeName)  document.getElementById('leke-name').textContent      = a.lekeName;
     if (a.lekeTitle) document.getElementById('leke-title').textContent     = a.lekeTitle;
     [1,2,3,4,5].forEach(n => {
@@ -327,7 +314,7 @@
     }
 
     // Spouse profile
-    if (a.spouseImage) document.getElementById('spouse-img').src           = mediaUrl(a.spouseImage);
+    if (a.spouseImage) document.getElementById('spouse-img').src           = mediaUrl(a.spouseImage, { w: 800 });
     if (a.spouseName)  document.getElementById('spouse-name').textContent  = a.spouseName;
     if (a.spouseTitle) document.getElementById('spouse-title').textContent = a.spouseTitle;
     [1,2,3].forEach(n => {
@@ -341,8 +328,8 @@
         a.team.map(m => `
           <div class="team-card">
             <div class="team-img-wrap">
-              <img src="${mediaUrl(m.image)}" alt="${m.name}" class="team-img"
-                onerror="this.parentElement.innerHTML='<div style=width:110px;height:110px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;margin:0 auto 18px><i class=bi\\ bi-person style=font-size:2rem;color:var(--muted)></i></div>'">
+              <img src="${mediaUrl(m.image, { w: 400 })}" alt="${m.name || 'Team member portrait'}" class="team-img" loading="lazy" decoding="async" width="110" height="110"
+                onerror="this.closest('.team-img-wrap').classList.add('is-hidden')">
             </div>
             <h5>${m.name}</h5>
             <span>${m.role}</span>

@@ -29,52 +29,27 @@ function extractPublicId(url) {
 // ─────────────────────────────────────────────────────────────────────────────
 // GET /api/posts
 // Supports: ?category=  ?search=  ?tag=  ?dateFrom=  ?dateTo=  ?sort=popular
+//           ?page=  ?limit= (default 9)  ?full=1
+// Returns:  { success, posts, total, page, pages }
+// By default the body (blocks/content) is excluded for a lighter payload.
 // ─────────────────────────────────────────────────────────────────────────────
 router.get('/', async (req, res) => {
   try {
-    let posts = await store.getAllPosts();
-    const { category, search, tag, dateFrom, dateTo, sort } = req.query;
+    const { category, search, tag, dateFrom, dateTo, sort, page, limit, full } = req.query;
 
-    if (category && category !== 'all') {
-      posts = posts.filter(p =>
-        p.category && p.category.toLowerCase() === category.toLowerCase()
-      );
-    }
+    const result = await store.getPostsPage({
+      category,
+      search,
+      tag,
+      dateFrom,
+      dateTo,
+      sort,
+      page,
+      limit,
+      full: full === '1' || full === 'true',
+    });
 
-    if (search) {
-      const q = search.toLowerCase();
-      posts = posts.filter(p =>
-        (p.title   && p.title.toLowerCase().includes(q))   ||
-        (p.excerpt && p.excerpt.toLowerCase().includes(q)) ||
-        (p.content && p.content.toLowerCase().includes(q))
-      );
-    }
-
-    if (tag) {
-      const t = tag.toLowerCase();
-      posts = posts.filter(p =>
-        p.tags && p.tags.some(pt => pt.toLowerCase() === t)
-      );
-    }
-
-    // ── Date filter ────────────────────────────────────────────────────────
-    // Expects ISO date strings e.g. ?dateFrom=2024-01-01&dateTo=2024-12-31
-    if (dateFrom) {
-      const from = new Date(dateFrom);
-      posts = posts.filter(p => p.createdAt && new Date(p.createdAt) >= from);
-    }
-    if (dateTo) {
-      const to = new Date(dateTo);
-      to.setHours(23, 59, 59, 999); // include the full end day
-      posts = posts.filter(p => p.createdAt && new Date(p.createdAt) <= to);
-    }
-
-    // ── Sort ───────────────────────────────────────────────────────────────
-    if (sort === 'popular') {
-      posts = posts.sort((a, b) => (b.views || 0) - (a.views || 0));
-    }
-
-    res.json({ success: true, posts });
+    res.json({ success: true, ...result });
   } catch (err) {
     console.error('GET /api/posts error:', err);
     res.status(500).json({ success: false, message: 'Failed to load posts.' });
@@ -149,11 +124,11 @@ router.get('/popular', async (req, res) => {
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// GET /api/posts/:id  — supports slug OR ObjectId
+// GET /api/posts/:slug  — full single post (accepts slug OR ObjectId)
 // ─────────────────────────────────────────────────────────────────────────────
-router.get('/:id', async (req, res) => {
+router.get('/:slug', async (req, res) => {
   try {
-    const post = await store.getPostBySlugOrId(req.params.id);
+    const post = await store.getPostBySlugOrId(req.params.slug);
     if (!post) return res.status(404).json({ success: false, message: 'Post not found.' });
     res.json({ success: true, post });
   } catch (err) {

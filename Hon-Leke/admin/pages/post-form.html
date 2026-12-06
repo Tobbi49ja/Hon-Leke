@@ -223,6 +223,10 @@
         <input type="text" id="post-title" placeholder="Enter post title…" oninput="updateSlugPreview(this.value)">
         <div class="slug-preview">
           URL: /post/<span id="slug-preview">your-post-title</span>
+          <label id="regen-slug-wrap" style="display:none;align-items:center;gap:6px;margin-top:8px;font-size:0.8rem;cursor:pointer">
+            <input type="checkbox" id="regen-slug">
+            Regenerate URL slug on save (old link will redirect)
+          </label>
         </div>
       </div>
       <div class="form-group full-width">
@@ -478,7 +482,9 @@ async function loadExistingPost(id) {
     document.getElementById('post-title').value    = post.title    || '';
     document.getElementById('post-excerpt').value  = post.excerpt  || '';
     document.getElementById('post-date').value     = post.date     || '';
-    updateSlugPreview(post.title || '');
+    updateSlugPreview(post.slug || post.title || '');
+    const regenWrap = document.getElementById('regen-slug-wrap');
+    if (regenWrap) regenWrap.style.display = 'flex';
 
     // Load categories and pre-select this post's category
     await loadCategories(post.category || '');
@@ -825,6 +831,11 @@ async function savePost(status) {
     const firstText = collectedBlocks.find(b => b.type === 'text');
     fd.append('content', firstText ? firstText.text : '');
 
+    if (editingId) {
+      const regen = document.getElementById('regen-slug');
+      fd.append('regenerateSlug', regen && regen.checked ? 'true' : 'false');
+    }
+
     const url    = editingId ? '/api/admin/posts/' + editingId : '/api/admin/posts';
     const method = editingId ? 'PUT' : 'POST';
     const res    = await fetch(url, { method, body: fd });
@@ -845,6 +856,9 @@ async function savePost(status) {
     if (data.success) {
       const label = status === 'draft' ? 'Draft saved!' : (editingId ? 'Post updated!' : 'Post published!');
       toast(label, 'success');
+      const regenBox = document.getElementById('regen-slug');
+      if (regenBox) regenBox.checked = false;
+      if (data.post && data.post.slug) updateSlugPreview(data.post.slug);
       document.getElementById('save-status').textContent = status === 'draft' ? 'Draft ✓' : 'Published ✓';
 
       if (status === 'draft') {
@@ -860,6 +874,8 @@ async function savePost(status) {
         history.replaceState(null, '', '/admin/posts/edit/' + editingId);
         document.getElementById('page-title').innerHTML = '<i class="bi bi-pencil"></i> Edit Post';
         btn.innerHTML = '<i class="bi bi-cloud-upload"></i> Update Post';
+        const regenWrap = document.getElementById('regen-slug-wrap');
+        if (regenWrap) regenWrap.style.display = 'flex';
       }
     } else {
       toast(data.message || 'Failed to save.', 'error');

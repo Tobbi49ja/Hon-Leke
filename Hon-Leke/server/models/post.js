@@ -1,5 +1,6 @@
 // server/models/Post.js
 const mongoose = require('mongoose');
+const { slugify } = require('../utils/slug');
 
 // A "block" is one unit of content — either text or media
 const blockSchema = new mongoose.Schema({
@@ -8,6 +9,7 @@ const blockSchema = new mongoose.Schema({
   text:      { type: String, default: '' },
   // image block
   image:     { type: String, default: '' },
+  publicId:  { type: String, default: '' },      // Cloudinary public_id
   caption:   { type: String, default: '' },
   // video block
   videoType: { type: String, default: 'none' }, // 'youtube' | 'upload'
@@ -22,14 +24,18 @@ const postSchema = new mongoose.Schema({
   excerpt:  { type: String, required: true },
 
   // ── Slug for clean URLs (/post/my-post-title) ─────────────
-  slug:     { type: String, default: '', index: true },
+  slug:        { type: String, unique: true, sparse: true },
+  slugHistory: { type: [String], default: [] },
 
   // ── Legacy flat fields (kept for backwards compatibility) ──
   content:  { type: String, default: '' },
   image:    { type: String, default: '' },
+  imagePublicId:   { type: String, default: '' },
   images:   { type: [String], default: [] },
+  imagesPublicIds: { type: [String], default: [] },
   hasVideo: { type: Boolean, default: false },
   videoSrc: { type: String, default: '' },
+  videoPublicId:   { type: String, default: '' },
   videoType:{ type: String, default: 'none' },
   videoUrl: { type: String, default: '' },
 
@@ -52,22 +58,12 @@ const postSchema = new mongoose.Schema({
 
 }, { timestamps: true });
 
-// ── Auto-generate slug from title before saving ───────────────
-postSchema.pre('save', async function () {
-  if (this.isModified('title') || !this.slug) {
+// ── Generate a slug only when the document has none ───────────
+// Editing a title must never silently change an existing URL.
+postSchema.pre('save', function () {
+  if (!this.slug) {
     this.slug = slugify(this.title);
   }
 });
-
-// Utility: convert title → url-safe slug
-function slugify(text) {
-  return String(text || '')
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9\s-]/g, '')   // remove special chars
-    .replace(/\s+/g, '-')            // spaces → hyphens
-    .replace(/-+/g, '-')             // collapse multiple hyphens
-    .slice(0, 80);                   // max 80 chars
-}
 
 module.exports = mongoose.model('Post', postSchema);
