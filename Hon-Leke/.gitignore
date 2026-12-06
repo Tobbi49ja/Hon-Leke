@@ -1,1 +1,4 @@
 backup-before-slugs/
+
+.env
+node_modules/
