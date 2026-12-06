@@ -132,9 +132,17 @@ app.use(session({
   })
 }));
 
-// Default dynamic/HTML responses revalidate; static mounts below override this.
+const STATIC_EXT = /\.(css|js|png|jpg|jpeg|webp|svg|ico|woff2|woff|mp4)$/i;
+const STATIC_PREFIXES = ['/css/', '/js/', '/image/', '/fonts/', '/video/', '/Logo.png', '/manifest.webmanifest'];
+
+// Default dynamic/HTML responses revalidate; static mounts below are skipped.
 app.use((req, res, next) => {
-  res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+  const p = req.path || '';
+  const isStatic = STATIC_PREFIXES.some((prefix) => p === prefix || p.startsWith(prefix))
+    || STATIC_EXT.test(p);
+  if (!isStatic) {
+    res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+  }
   next();
 });
 
