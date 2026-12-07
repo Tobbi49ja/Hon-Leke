@@ -45,7 +45,7 @@
     }
     .search-bar input {
       flex: 1; padding: 9px 14px; border: 1px solid var(--border);
-      border-radius: 8px; font-size: 0.9rem; outline: none;
+      border-radius: 8px; font-size: 0.9rem;
       transition: border-color .2s;
     }
     .search-bar input:focus { border-color: var(--sidebar); }
@@ -103,7 +103,7 @@
       <div class="card-body">
 
         <div class="search-bar">
-          <input type="text" id="tag-search" placeholder="Search tags…" oninput="filterTags(this.value)">
+          <input type="text" id="tag-search" placeholder="Search tags…" oninput="filterTags(this.value)" aria-label="Search tags">
         </div>
 
         <div id="tags-grid" class="tag-grid">

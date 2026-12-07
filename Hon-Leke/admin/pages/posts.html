@@ -110,9 +110,11 @@
     <h1 id="page-title">Blog Posts</h1>
     <div class="topbar-actions">
       <input type="text" id="search-posts" placeholder="Search posts…"
-        style="padding:7px 12px;border:1px solid var(--border);border-radius:8px;font-size:0.85rem;width:200px;outline:none">
+        style="padding:7px 12px;border:1px solid var(--border);border-radius:8px;font-size:0.85rem;width:200px"
+        aria-label="Search posts">
       <select id="filter-category"
-        style="padding:7px 12px;border:1px solid var(--border);border-radius:8px;font-size:0.85rem;outline:none">
+        style="padding:7px 12px;border:1px solid var(--border);border-radius:8px;font-size:0.85rem"
+        aria-label="Filter posts by category">
         <option value="">All Categories</option>
       </select>
       <a href="/admin/posts/new" class="btn btn-primary btn-sm"><i class="bi bi-plus"></i> New Post</a>
@@ -204,7 +206,7 @@ function renderPosts(posts) {
       : '<span class="badge-published"><i class="bi bi-check-circle"></i> Published</span>';
     const mediaUrl = (p) => !p ? '' : /^(https?:)?\/\/|^data:/.test(p) ? p : '/' + p.replace(/^\/+/, '');
     const imgHtml = p.image
-      ? `<img src="${mediaUrl(p.image)}" class="post-thumb" onerror="this.parentElement.innerHTML='<div style=width:52px;height:40px;background:#eee;border-radius:6px></div>'">`
+      ? `<img src="${mediaUrl(p.image)}" class="post-thumb" alt="${(p.title||'').replace(/"/g,'&quot;')}" onerror="this.parentElement.innerHTML='<div style=width:52px;height:40px;background:#eee;border-radius:6px></div>'">`
       : '<div style="width:52px;height:40px;background:#eee;border-radius:6px"></div>';
 
     return `
@@ -226,7 +228,7 @@ function renderPosts(posts) {
           <span class="toggle-slider"></span>
         </label>
       </td>
-      <td style="white-space:nowrap">
+      <td>
         <a href="/post/${slug}" target="_blank" class="btn btn-outline btn-sm btn-icon" title="View on site"><i class="bi bi-eye"></i></a>
         <a href="/admin/posts/edit/${p.id}" class="btn btn-outline btn-sm btn-icon" title="Edit"><i class="bi bi-pencil"></i></a>
         <button class="btn btn-danger btn-sm btn-icon" onclick="deletePost('${p.id}')" title="Delete"><i class="bi bi-trash"></i></button>

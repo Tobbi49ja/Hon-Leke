@@ -66,7 +66,7 @@
       width: 100%; padding: 10px 14px;
       border: 1px solid var(--border); border-radius: 6px;
       font-size: 0.9rem; font-family: inherit;
-      resize: vertical; min-height: 90px; outline: none;
+      resize: vertical; min-height: 90px;
       transition: border-color 0.2s;
     }
     .reply-box textarea:focus { border-color: var(--primary); }
@@ -299,7 +299,7 @@
         </div>
 
         <div class="reply-box" id="reply-box-${c.id}">
-          <label>Replying to <strong>${esc(c.name)}</strong>:</label>
+          <label for="reply-text-${c.id}">Replying to <strong>${esc(c.name)}</strong>:</label>
           <textarea id="reply-text-${c.id}" placeholder="Type your reply…">${hasReply ? esc(c.reply) : ''}</textarea>
           <div class="reply-box-actions">
             <button class="cbtn cbtn-save" data-save="${c.id}">

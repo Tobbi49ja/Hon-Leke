@@ -64,11 +64,11 @@
       <div class="card-header"><h3><i class="bi bi-type-h1"></i> Hero Section</h3></div>
       <div class="card-body">
         <div class="form-group">
-          <label class="form-label">Hero Title</label>
+          <label class="form-label" for="hero-title">Hero Title</label>
           <input type="text" class="form-control" id="hero-title" placeholder="About Hon. Leke Abejide">
         </div>
         <div class="form-group" style="margin-bottom:0">
-          <label class="form-label">Hero Subtitle</label>
+          <label class="form-label" for="hero-subtitle">Hero Subtitle</label>
           <input type="text" class="form-control" id="hero-subtitle" placeholder="Member, House of Representatives…">
         </div>
       </div>
@@ -80,7 +80,7 @@
       <div class="card-body">
         <div style="display:flex;gap:24px;align-items:flex-start;margin-bottom:20px">
           <div>
-            <label class="form-label">Profile Photo</label>
+            <label class="form-label" for="leke-img-input">Profile Photo</label>
             <div class="profile-img-wrap">
               <img id="leke-img-preview" src="/image/leke abejide.jpg" alt="Profile"
                 onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'120\' height=\'140\'><rect fill=\'%23eee\' width=\'120\' height=\'140\'/></svg>'">
@@ -92,33 +92,34 @@
           </div>
           <div style="flex:1">
             <div class="form-group">
-              <label class="form-label">Full Name</label>
+              <label class="form-label" for="leke-name">Full Name</label>
               <input type="text" class="form-control" id="leke-name" placeholder="Rt. Hon. Elder Leke Joseph Abejide">
             </div>
             <div class="form-group" style="margin-bottom:0">
-              <label class="form-label">Title / Badge</label>
+              <label class="form-label" for="leke-title">Title / Badge</label>
               <input type="text" class="form-control" id="leke-title" placeholder="Member, House of Representatives">
+            </div>
             </div>
           </div>
         </div>
         <div class="form-group">
-          <label class="form-label">Bio (paragraph 1)</label>
+          <label class="form-label" for="leke-bio1">Bio (paragraph 1)</label>
           <textarea class="form-control" id="leke-bio1" rows="3"></textarea>
         </div>
         <div class="form-group">
-          <label class="form-label">Bio (paragraph 2)</label>
+          <label class="form-label" for="leke-bio2">Bio (paragraph 2)</label>
           <textarea class="form-control" id="leke-bio2" rows="3"></textarea>
         </div>
         <div class="form-group">
-          <label class="form-label">Bio (paragraph 3)</label>
+          <label class="form-label" for="leke-bio3">Bio (paragraph 3)</label>
           <textarea class="form-control" id="leke-bio3" rows="3"></textarea>
         </div>
         <div class="form-group">
-          <label class="form-label">Bio (paragraph 4)</label>
+          <label class="form-label" for="leke-bio4">Bio (paragraph 4)</label>
           <textarea class="form-control" id="leke-bio4" rows="3"></textarea>
         </div>
         <div class="form-group" style="margin-bottom:0">
-          <label class="form-label">Bio (paragraph 5)</label>
+          <label class="form-label" for="leke-bio5">Bio (paragraph 5)</label>
           <textarea class="form-control" id="leke-bio5" rows="3"></textarea>
         </div>
       </div>
@@ -149,7 +150,7 @@
       <div class="card-body">
         <div style="display:flex;gap:24px;align-items:flex-start;margin-bottom:20px">
           <div>
-            <label class="form-label">Photo</label>
+            <label class="form-label" for="spouse-img-input">Photo</label>
             <div class="profile-img-wrap">
               <img id="spouse-img-preview" src="/image/her ex.jpg" alt="Spouse"
                 onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'120\' height=\'140\'><rect fill=\'%23eee\' width=\'120\' height=\'140\'/></svg>'">
@@ -161,25 +162,26 @@
           </div>
           <div style="flex:1">
             <div class="form-group">
-              <label class="form-label">Full Name</label>
+              <label class="form-label" for="spouse-name">Full Name</label>
               <input type="text" class="form-control" id="spouse-name" placeholder="Chief Mrs. Esther Modupe Abejide">
             </div>
             <div class="form-group" style="margin-bottom:0">
-              <label class="form-label">Title / Badge</label>
+              <label class="form-label" for="spouse-title">Title / Badge</label>
               <input type="text" class="form-control" id="spouse-title" placeholder="Beloved Wife & Philanthropist">
+            </div>
             </div>
           </div>
         </div>
         <div class="form-group">
-          <label class="form-label">Bio (paragraph 1)</label>
+          <label class="form-label" for="spouse-bio1">Bio (paragraph 1)</label>
           <textarea class="form-control" id="spouse-bio1" rows="3"></textarea>
         </div>
         <div class="form-group">
-          <label class="form-label">Bio (paragraph 2)</label>
+          <label class="form-label" for="spouse-bio2">Bio (paragraph 2)</label>
           <textarea class="form-control" id="spouse-bio2" rows="3"></textarea>
         </div>
         <div class="form-group" style="margin-bottom:0">
-          <label class="form-label">Bio (paragraph 3)</label>
+          <label class="form-label" for="spouse-bio3">Bio (paragraph 3)</label>
           <textarea class="form-control" id="spouse-bio3" rows="3"></textarea>
         </div>
       </div>
@@ -294,11 +296,11 @@ function renderAchievements() {
   list.innerHTML = achievements.map((a, i) => `
     <div class="achievement-item">
       <input type="text" class="form-control" value="${a.icon}" placeholder="🎓"
-        onchange="achievements[${i}].icon = this.value" style="text-align:center;font-size:1.2rem">
+        onchange="achievements[${i}].icon = this.value" style="text-align:center;font-size:1.2rem" aria-label="Achievement icon">
       <input type="text" class="form-control" value="${escHtml(a.title)}" placeholder="Title"
-        onchange="achievements[${i}].title = this.value">
+        onchange="achievements[${i}].title = this.value" aria-label="Achievement title">
       <input type="text" class="form-control" value="${escHtml(a.desc)}" placeholder="Description"
-        onchange="achievements[${i}].desc = this.value">
+        onchange="achievements[${i}].desc = this.value" aria-label="Achievement description">
       <button type="button" class="btn btn-danger btn-sm btn-icon" onclick="removeAchievement(${i})">
         <i class="bi bi-trash"></i>
       </button>
@@ -337,13 +339,13 @@ function renderTeam() {
           <i class="bi bi-camera"></i> Change Photo
         </button>
         <input type="file" id="team-img-${i}" accept="image/*" style="display:none"
-          onchange="handleTeamImg(this, ${i})">
+          onchange="handleTeamImg(this, ${i})" aria-label="Upload team photo">
         <input type="text" class="form-control" value="${escHtml(m.name)}" placeholder="Name"
           style="margin-bottom:8px;font-size:0.82rem;text-align:center"
-          onchange="teamMembers[${i}].name = this.value">
+          onchange="teamMembers[${i}].name = this.value" aria-label="Team member name">
         <input type="text" class="form-control" value="${escHtml(m.role)}" placeholder="Role"
           style="font-size:0.78rem;text-align:center;color:var(--muted)"
-          onchange="teamMembers[${i}].role = this.value">
+          onchange="teamMembers[${i}].role = this.value" aria-label="Team member role">
       </div>
     </div>
   `).join('');

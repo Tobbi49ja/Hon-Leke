@@ -1,6 +1,6 @@
 {
   "name": "hon-leke-abejide-blog",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "description": "Official blog of Hon. Leke Abejide",
   "main": "server/server.js",
   "scripts": {

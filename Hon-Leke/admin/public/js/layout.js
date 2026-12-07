@@ -136,6 +136,7 @@ function initAdminLayout(pageTitle, activeNav) {
   const burger = document.createElement('button');
   burger.id = 'drawer-toggle';
   burger.setAttribute('aria-label', 'Open menu');
+  burger.setAttribute('aria-expanded', 'false');
   burger.innerHTML = '<i class="bi bi-list"></i>';
   if (topbar && topbarH1) topbar.insertBefore(burger, topbarH1);
 
@@ -148,11 +149,13 @@ function initAdminLayout(pageTitle, activeNav) {
     sidebar.classList.add('open');
     overlay.classList.add('show');
     document.body.style.overflow = 'hidden';
+    burger.setAttribute('aria-expanded', 'true');
   }
   function closeDrawer() {
     sidebar.classList.remove('open');
     overlay.classList.remove('show');
     document.body.style.overflow = '';
+    burger.setAttribute('aria-expanded', 'false');
   }
 
   burger.addEventListener('click', openDrawer);

@@ -185,6 +185,7 @@ function initLightbox(container) {
     const lbImg     = overlay.querySelector('.lightbox-img');
     const lbCaption = overlay.querySelector('.lightbox-caption');
     lbImg.src       = src;
+    lbImg.alt       = caption;
     lbCaption.textContent = caption;
     overlay.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -202,7 +203,9 @@ function initLightbox(container) {
   function lightboxNav(dir) {
     currentIndex = (currentIndex + dir + images.length) % images.length;
     const img = images[currentIndex];
-    overlay.querySelector('.lightbox-img').src = img.src;
+    const lbImg = overlay.querySelector('.lightbox-img');
+    lbImg.src = img.src;
+    lbImg.alt = img.alt || '';
     overlay.querySelector('.lightbox-caption').textContent = img.alt || '';
   }
 

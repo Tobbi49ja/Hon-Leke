@@ -41,7 +41,6 @@
       border: 1px solid #4299e1;
       border-radius: 6px;
       font-size: 0.875rem;
-      outline: none;
       display: none;
     }
 
@@ -75,7 +74,6 @@
       border: 1px solid var(--border, #e2e8f0);
       border-radius: 8px;
       font-size: 0.875rem;
-      outline: none;
     }
 
     .add-category-row input:focus { border-color: #4299e1; }
@@ -136,37 +134,37 @@
         <form id="settings-form">
 
           <div class="form-group">
-            <label class="form-label">Site Title</label>
+            <label class="form-label" for="site-title">Site Title</label>
             <input type="text" class="form-control" id="site-title" placeholder="Hon. Leke Abejide">
           </div>
 
           <div class="form-group">
-            <label class="form-label">Site Tagline / Description</label>
+            <label class="form-label" for="site-tagline">Site Tagline / Description</label>
             <input type="text" class="form-control" id="site-tagline" placeholder="Official website of…">
           </div>
 
           <div class="form-group">
-            <label class="form-label">Contact Email</label>
+            <label class="form-label" for="contact-email">Contact Email</label>
             <input type="email" class="form-control" id="contact-email" placeholder="info@example.com">
           </div>
 
           <div class="form-group">
-            <label class="form-label">Twitter URL</label>
+            <label class="form-label" for="social-twitter">Twitter URL</label>
             <input type="url" class="form-control" id="social-twitter" placeholder="https://twitter.com/…">
           </div>
 
           <div class="form-group">
-            <label class="form-label">Facebook URL</label>
+            <label class="form-label" for="social-facebook">Facebook URL</label>
             <input type="url" class="form-control" id="social-facebook" placeholder="https://facebook.com/…">
           </div>
 
           <div class="form-group">
-            <label class="form-label">Instagram URL</label>
+            <label class="form-label" for="social-instagram">Instagram URL</label>
             <input type="url" class="form-control" id="social-instagram" placeholder="https://instagram.com/…">
           </div>
 
           <div class="form-group">
-            <label class="form-label">YouTube URL</label>
+            <label class="form-label" for="social-youtube">YouTube URL</label>
             <input type="url" class="form-control" id="social-youtube" placeholder="https://youtube.com/…">
           </div>
 
@@ -198,6 +196,7 @@
         <!-- Add new category -->
         <div class="add-category-row">
           <input type="text" id="new-cat-input" placeholder="New category name…" maxlength="60"
+                 aria-label="New category name"
                  onkeydown="if(event.key==='Enter'){event.preventDefault();addCategory()}">
           <button class="btn btn-primary" onclick="addCategory()">
             <i class="bi bi-plus-lg"></i> Add
@@ -282,6 +281,7 @@ function renderCategories() {
         <span class="cat-name" id="cat-label-${safe}">${escHTML(cat)}</span>
         <input class="cat-rename-input" id="cat-input-${safe}"
                value="${safe}" maxlength="60"
+               aria-label="Rename category"
                onkeydown="handleRenameKey(event, '${safe}')"
                onfocusout="cancelRename('${safe}')">
         <span class="cat-badge">${count} post${count !== 1 ? 's' : ''}</span>

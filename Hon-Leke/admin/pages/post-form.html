@@ -29,10 +29,11 @@
     .form-group label{font-size:0.83rem;font-weight:600;color:var(--muted);}
     .form-group input,.form-group select,.form-group textarea{
       padding:10px 14px;border:1px solid var(--border);border-radius:8px;
-      font-size:0.93rem;font-family:inherit;outline:none;
+      font-size:0.93rem;font-family:inherit;
       transition:border-color .2s;background:var(--white);
     }
     .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--primary);}
+    .form-group input:focus-visible,.form-group select:focus-visible,.form-group textarea:focus-visible{outline:2px solid var(--primary);outline-offset:2px;}
     .form-group textarea{resize:vertical;min-height:80px;}
     .full-width{grid-column:1/-1;}
     .form-hint{font-size:0.75rem;color:var(--muted);margin-top:4px;}
@@ -56,7 +57,7 @@
     }
     .tag-chip button:hover{color:var(--red);}
     #tag-input-field{
-      border:none;outline:none;font-size:0.88rem;
+      border:none;font-size:0.88rem;
       flex:1;min-width:120px;background:transparent;
       font-family:inherit;padding:2px 0;
     }
@@ -72,7 +73,7 @@
     .block-header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#fafafa;border-bottom:1px solid var(--border);gap:8px;}
     .block-type-label{font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;display:flex;align-items:center;gap:6px;}
     .block-card.block-text  .block-type-label{color:var(--primary);}
-    .block-card.block-image .block-type-label{color:var(--accent);}
+    .block-card.block-image .block-type-label{color:var(--primary);}
     .block-card.block-video .block-type-label{color:var(--green);}
     .block-controls{display:flex;gap:4px;}
     .block-btn{background:none;border:none;cursor:pointer;padding:5px 8px;border-radius:6px;font-size:0.85rem;color:var(--muted);transition:background .15s,color .15s;}
@@ -87,8 +88,9 @@
     .md-btn.md-sep{background:none;border:none;color:var(--border);cursor:default;padding:4px 2px;}
     .md-hint{font-size:0.72rem;color:var(--muted);margin-top:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
     .md-hint code{background:#f0f4f8;padding:1px 5px;border-radius:3px;font-size:0.7rem;color:var(--primary);}
-    .block-textarea{width:100%;min-height:160px;padding:10px 14px;border:1px solid var(--border);border-radius:0 0 8px 8px;font-size:0.95rem;line-height:1.75;font-family:'Georgia',serif;resize:vertical;outline:none;transition:border-color .2s;}
+    .block-textarea{width:100%;min-height:160px;padding:10px 14px;border:1px solid var(--border);border-radius:0 0 8px 8px;font-size:0.95rem;line-height:1.75;font-family:'Georgia',serif;resize:vertical;transition:border-color .2s;}
     .block-textarea:focus{border-color:var(--primary);}
+    .block-textarea:focus-visible{outline:2px solid var(--primary);outline-offset:2px;}
     .md-preview-toggle{display:flex;gap:0;border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-left:auto;}
     .md-preview-toggle button{padding:4px 12px;font-size:0.75rem;font-weight:600;border:none;cursor:pointer;background:var(--white);color:var(--muted);transition:all .15s;}
     .md-preview-toggle button.active{background:var(--primary);color:#fff;}
@@ -102,17 +104,18 @@
     .img-upload-area .upload-icon{font-size:2rem;color:var(--muted);margin-bottom:8px;}
     .img-upload-area p{font-size:0.85rem;color:var(--muted);}
     .img-preview{max-height:200px;border-radius:8px;object-fit:cover;width:100%;margin-top:10px;display:none;}
-    .img-caption-input{width:100%;margin-top:10px;padding:8px 12px;border:1px solid var(--border);border-radius:6px;font-size:0.85rem;font-family:inherit;outline:none;}
+    .img-caption-input{width:100%;margin-top:10px;padding:8px 12px;border:1px solid var(--border);border-radius:6px;font-size:0.85rem;font-family:inherit;}
     .img-caption-input:focus{border-color:var(--accent);}
 
     /* Video block */
     .video-type-tabs{display:flex;gap:8px;margin-bottom:12px;}
     .vtab{padding:6px 18px;border-radius:20px;border:2px solid var(--border);background:var(--white);font-size:0.82rem;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s;}
-    .vtab.active{background:var(--green);border-color:var(--green);color:#fff;}
+    .vtab.active{background:var(--green);border-color:var(--green);color:#1a1a1a;}
     .video-youtube-input,.video-file-input{display:none;}
     .video-youtube-input.show,.video-file-input.show{display:block;}
-    .video-url-field{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:8px;font-size:0.93rem;outline:none;transition:border-color .2s;}
+    .video-url-field{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:8px;font-size:0.93rem;transition:border-color .2s;}
     .video-url-field:focus{border-color:var(--green);}
+    .video-url-field:focus-visible{outline:2px solid var(--green);outline-offset:2px;}
     .video-file-area{border:2px dashed var(--border);border-radius:8px;padding:20px;text-align:center;cursor:pointer;transition:border-color .2s;position:relative;}
     .video-file-area:hover{border-color:var(--green);}
     .video-file-area input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
@@ -124,10 +127,10 @@
     .add-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:8px;border:none;font-size:0.83rem;font-weight:700;cursor:pointer;transition:all .2s;}
     .add-btn-text{background:#deeaf7;color:var(--primary);}
     .add-btn-text:hover{background:var(--primary);color:#fff;}
-    .add-btn-image{background:#fff4e0;color:var(--accent);}
-    .add-btn-image:hover{background:var(--accent);color:#fff;}
-    .add-btn-video{background:#e6f4ed;color:var(--green);}
-    .add-btn-video:hover{background:var(--green);color:#fff;}
+    .add-btn-image{background:#fff4e0;color:var(--primary);}
+    .add-btn-image:hover{background:var(--accent);color:#1a1a1a;}
+    .add-btn-video{background:#e6f4ed;color:var(--primary);}
+    .add-btn-video:hover{background:var(--green);color:#1a1a1a;}
 
     /* Cover image */
     .cover-section{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:24px;}
@@ -142,9 +145,9 @@
     .btn-primary:disabled{opacity:.6;cursor:not-allowed;transform:none;}
     .btn-outline{background:transparent;color:var(--muted);border:2px solid var(--border);}
     .btn-outline:hover{border-color:var(--muted);}
-    .btn-featured{background:#fff4e0;color:var(--accent);border:2px solid var(--accent);}
-    .btn-featured.on{background:var(--accent);color:#fff;}
-    .btn-draft{background:#f0f4f8;color:var(--muted);border:2px solid var(--border);}
+    .btn-featured{background:#fff4e0;color:var(--primary);border:2px solid var(--accent);}
+    .btn-featured.on{background:var(--accent);color:#1a1a1a;}
+    .btn-draft{background:#f0f4f8;color:#1a1a1a;border:2px solid var(--border);}
     .btn-draft.on{background:#6c757d;color:#fff;border-color:#6c757d;}
 
     /* Slug preview */
@@ -186,7 +189,7 @@
     .cat-wrap select { flex: 1; }
     #new-cat-wrap { display: none; margin-top: 8px; }
     #new-cat-wrap.show { display: flex; gap: 8px; }
-    #new-cat-wrap input { flex: 1; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem; outline: none; }
+    #new-cat-wrap input { flex: 1; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem; }
     #new-cat-wrap input:focus { border-color: var(--primary); }
     #new-cat-wrap button { padding: 8px 14px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
     #new-cat-wrap button:hover { background: #2d5f8a; }
@@ -219,7 +222,7 @@
     <!-- ── Meta fields ── -->
     <div class="meta-grid">
       <div class="form-group full-width">
-        <label>Post Title *</label>
+        <label for="post-title">Post Title *</label>
         <input type="text" id="post-title" placeholder="Enter post title…" oninput="updateSlugPreview(this.value)">
         <div class="slug-preview">
           URL: /post/<span id="slug-preview">your-post-title</span>
@@ -230,18 +233,20 @@
         </div>
       </div>
       <div class="form-group full-width">
-        <label>Excerpt / Summary *</label>
+        <label for="post-excerpt">Excerpt / Summary *</label>
         <textarea id="post-excerpt" rows="2" placeholder="Short summary shown on the blog grid…"></textarea>
       </div>
       <div class="form-group">
-        <label>Category *</label>
+        <label for="post-category">Category *</label>
         <div class="cat-wrap">
           <select id="post-category">
             <option value="">Loading categories…</option>
           </select>
         </div>
         <div id="new-cat-wrap">
-          <input type="text" id="new-cat-input" placeholder="New category name…">
+          <input type="text" id="new-cat-input" placeholder="New category name…" maxlength="60"
+                 aria-label="New category name"
+                 onkeydown="if(event.key==='Enter'){event.preventDefault();addCategory()}">
           <button type="button" onclick="addNewCategory()"><i class="bi bi-plus"></i> Add</button>
         </div>
         <div class="form-hint">
@@ -249,7 +254,7 @@
         </div>
       </div>
       <div class="form-group">
-        <label>Date (leave blank for today)</label>
+        <label for="post-date">Date (leave blank for today)</label>
         <input type="text" id="post-date" placeholder="e.g. 13 March 2026">
       </div>
 
@@ -260,6 +265,7 @@
           <!-- Tag chips rendered here by JS -->
           <input type="text" id="tag-input-field"
             placeholder="Type a tag and press Enter or comma…"
+            aria-label="Tags"
             onkeydown="handleTagInput(event)">
         </div>
         <div class="form-hint">Press <strong>Enter</strong> or <strong>,</strong> to add a tag. Click × to remove.</div>
@@ -302,7 +308,7 @@
       <button class="btn btn-draft" id="draft-btn" onclick="savePost('draft')">
         <i class="bi bi-file-earmark"></i> Save as Draft
       </button>
-      <button class="btn btn-featured" id="featured-btn" onclick="toggleFeatured()">
+      <button class="btn btn-featured" id="featured-btn" onclick="toggleFeatured()" aria-label="Mark this post as featured" aria-pressed="false">
         <i class="bi bi-star"></i> Featured
       </button>
       <span id="save-status" style="font-size:0.85rem;color:var(--muted)"></span>
@@ -585,7 +591,7 @@ function textBlockBody(b) {
     </div>
     <textarea class="block-textarea" id="text-${b.id}"
       placeholder="Write content here using Markdown…"
-    >${text}</textarea>
+      aria-label="Block content">${text}</textarea>
     <div class="md-preview-box" id="preview-${b.id}"></div>
     <div class="md-hint">
       <span>Markdown:</span>
@@ -666,14 +672,14 @@ function imageBlockBody(b) {
   const mediaUrl = (p) => !p ? '' : /^(https?:)?\/\/|^data:/.test(p) ? p : '/' + p.replace(/^\/+/, '');
   return `
     <div class="img-upload-area" id="drop-${b.id}">
-      <input type="file" id="imgfile-${b.id}" accept="image/*">
+      <input type="file" id="imgfile-${b.id}" accept="image/*" aria-label="Upload image for this block">
       <div class="upload-icon"><i class="bi bi-cloud-arrow-up"></i></div>
       <p>Click to upload an image</p>
     </div>
     <img class="img-preview" id="imgprev-${b.id}"
       src="${hasImg ? mediaUrl(b.image) : ''}"
       style="${hasImg ? 'display:block' : 'display:none'}" alt="">
-    <input class="img-caption-input" id="caption-${b.id}" placeholder="Optional caption…" value="${esc(b.caption||'')}">
+    <input class="img-caption-input" id="caption-${b.id}" placeholder="Optional caption…" value="${esc(b.caption||'')}" aria-label="Image caption">
     <input type="hidden" id="imgpath-${b.id}" value="${esc(b.image||'')}">`;
 }
 
@@ -690,11 +696,11 @@ function videoBlockBody(b) {
       </button>
     </div>
     <div class="video-youtube-input ${isUp ? '' : 'show'}" id="yt-${b.id}">
-      <input class="video-url-field" id="yturl-${b.id}" placeholder="https://www.youtube.com/watch?v=..." value="${esc(b.videoUrl||'')}">
+      <input class="video-url-field" id="yturl-${b.id}" placeholder="https://www.youtube.com/watch?v=..." value="${esc(b.videoUrl||'')}" aria-label="YouTube URL">
     </div>
     <div class="video-file-input ${isUp ? 'show' : ''}" id="vfile-${b.id}">
       <div class="video-file-area">
-        <input type="file" id="videofile-${b.id}" accept="video/*">
+        <input type="file" id="videofile-${b.id}" accept="video/*" aria-label="Upload video file">
         <i class="bi bi-camera-video" style="font-size:2rem;color:var(--muted)"></i>
         <p style="font-size:0.85rem;color:var(--muted);margin-top:6px">Click to upload video file</p>
       </div>
@@ -758,6 +764,7 @@ function toggleFeatured() { featured = !featured; updateFeaturedBtn(); }
 function updateFeaturedBtn() {
   const btn = document.getElementById('featured-btn');
   btn.classList.toggle('on', featured);
+  btn.setAttribute('aria-pressed', String(featured));
   btn.innerHTML = featured ? '<i class="bi bi-star-fill"></i> Featured ✓' : '<i class="bi bi-star"></i> Featured';
 }
 

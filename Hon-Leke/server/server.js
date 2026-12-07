@@ -76,11 +76,12 @@ app.use(helmet({
       imgSrc: [
         "'self'",
         "data:",
+        "blob:",
         "https://res.cloudinary.com",
         "https://www.googletagmanager.com",
         "https://www.google-analytics.com",
       ],
-      mediaSrc: ["'self'", "https://res.cloudinary.com"],
+      mediaSrc: ["'self'", "data:", "blob:", "https://res.cloudinary.com"],
       connectSrc: [
         "'self'",
         "https://www.google-analytics.com",
