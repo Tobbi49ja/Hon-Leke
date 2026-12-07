@@ -378,7 +378,9 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ── Lazy load images ── */
   LazyLoader.observe(document);
 
-  /* ── Cookie consent ── */
-  initCookieBanner();
+  /* ── Footer year ── */
+  document.querySelectorAll('.js-year').forEach((el) => {
+    el.textContent = new Date().getFullYear();
+  });
 
 });
